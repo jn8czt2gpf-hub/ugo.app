@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>U.GO App · Transforme seu Sonho Grande em ações diárias</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+      --border-subtle: #e5e7eb;
+      --shadow-soft: 0 22px 50px rgba(15, 23, 42, 0.06);
+      --shadow-light: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --radius-2xl: 40px;
+      --radius-md: 18px;
+      --accent: #111827;
+      --accent-soft: rgba(34, 197, 94, 0.06);
+      --accent-green: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* ---------- NAVBAR ---------- */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(249, 250, 251, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: #111827;
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-logo-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    .nav-cta span {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ---------- HERO ---------- */
+
+    .hero-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 16px 52px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+    }
+
+    .app-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .app-icon-img {
+      width: 75px;
+      height: 75px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .app-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 5.6vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .store-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f9fafb;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      position: relative;
+      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.26);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .store-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 40px rgba(15, 23, 42, 0.32);
+      filter: brightness(1.02);
+    }
+
+    .store-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .store-text span {
+      display: block;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .store-text small {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.8;
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- CELULARES (SLIDE SIMPLES) ---------- */
+
+    .phones-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px 40px;
+    }
+
+    .phones-parallax {
+      display: flex;
+      gap: 24px;
+      align-items: flex-end;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .phones-parallax::-webkit-scrollbar {
+      display: none;
+    }
+
+    .phone-mock {
+      width: 180px;
+      max-width: 40%;
+      display: block;
+      border-radius: 40px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .phone-mock:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+    }
+
+    @media (max-width: 900px) {
+      .phone-mock {
+        flex: 0 0 60%;
+      }
+    }
+
+    /* ---------- SEÇÃO HUGO (1) ---------- */
+
+    .spotlight-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 16px 72px;
+    }
+
+    .spotlight-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .spotlight-text h2 {
+      font-size: clamp(30px, 4vw, 40px);
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .spotlight-text p.lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .spotlight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .spotlight-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .spotlight-bullet {
+      margin-top: 3px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #111827;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spotlight-item strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .spotlight-phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .spotlight-phone {
+      width: 310px;
+      height: 620px;
+      border-radius: 32px;
+      background: #f3f4f6;
+      box-shadow: var(--shadow-light);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .spotlight-phone-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spotlight-notch {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 26px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      z-index: 2;
+    }
+
+    .spotlight-topbar {
+      height: 54px;
+      padding-top: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    .spotlight-scroll-area {
+      flex: 1;
+      padding: 10px 18px 16px;
+      overflow: hidden;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .scroll-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: scrollLoop 16s linear infinite;
+    }
+
+    .scroll-card {
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      background: #ffffff;
+      font-size: 12px;
+      color: var(--text-muted);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.03);
+    }
+
+    .scroll-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .spotlight-cta-strip {
+      padding: 10px 18px 14px;
+      border-top: 1px solid #e5e7eb;
+      background: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .spotlight-cta-btn {
+      border-radius: 999px;
+      padding: 10px 22px;
+      background: #111827;
+      border: none;
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.2);
+      cursor: pointer;
+    }
+
+    /* ---------- SEÇÃO HUGO ESPELHADA ---------- */
+
+    .spotlight-section-alt .spotlight-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .mockup-iphone {
+      width: 340px;
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ---------- SEÇÃO BENEFÍCIOS (TÍTULO + CARDS) ---------- */
+
+    .section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 16px 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 980px;
+      margin: 0 auto 60px;
+      padding: 0 16px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 16px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #eef2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.06), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .feature-card:hover::after {
+      opacity: 1;
+    }
+
+    /* ---------- POMODORO (TEXTO + VÍDEO CENTRO + TIMER) ---------- */
+
+    .pomodoro-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 16px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pomodoro-background-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      transform: translate(-50%, -50%);
+      opacity: 0.18;
+      z-index: 1;
+      pointer-events: none;
+      object-fit: contain;
+    }
+
+    .pomodoro-inner {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) 260px;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pomodoro-copy-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .pomodoro-copy h2 {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .pomodoro-copy p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 460px;
+    }
+
+    .pomodoro-copy strong {
+      color: var(--accent);
+    }
+
+    .pomodoro-middle {
+      display: flex;
+      justify-content: center;
+    }
+
+    .pomodoro-middle-video {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .pomodoro-timer {
+      text-align: center;
+    }
+
+    .pomodoro-circle {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 18px;
+    }
+
+    .pomodoro-svg {
+      width: 190px;
+      height: 190px;
+      transform: rotate(-90deg);
+    }
+
+    .pomodoro-svg circle {
+      fill: none;
+      stroke-width: 12;
+      stroke-linecap: round;
+    }
+
+    .pomodoro-bg {
+      stroke: rgba(0, 0, 0, 0.08);
+    }
+
+    .pomodoro-progress {
+      stroke: #22c55e;
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    .pomodoro-time {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pomodoro-btn {
+      background: #22c55e;
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 28px;
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.25);
+      transition: 0.3s ease;
+    }
+
+    .pomodoro-btn:hover {
+      box-shadow: 0 18px 32px rgba(34, 197, 94, 0.35);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .pomodoro-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .pomodoro-middle {
+        order: 2;
+        margin: 24px 0;
+      }
+
+      .pomodoro-timer {
+        order: 3;
+      }
+
+      .pomodoro-copy p {
+        max-width: none;
+        margin: 0 auto;
+      }
+    }
+
+    /* ---------- CLIENTES E PARCEIROS ---------- */
+
+    .clients-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 24px;
+      text-align: center;
+    }
+
+    .clients-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .clients-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .logos-marquee {
+      position: relative;
+      overflow: hidden;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+
+    .logos-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 72px;
+      animation: logos-scroll 25s linear infinite;
+      will-change: transform;
+    }
+
+    .logos-track img {
+      height: 185px;
+      width: auto;
+      filter: grayscale(1);
+      opacity: 0.85;
+      transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .logos-track img:hover {
+      transform: scale(1.06);
+      opacity: 1;
+      filter: grayscale(0);
+    }
+
+    @keyframes logos-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ---------- HERO DOS BENEFÍCIOS (TEXTO + VÍDEO CENTRALIZADOS) ---------- */
+/* ---------- HERO DOS BENEFÍCIOS (TEXTO + VÍDEO LADO A LADO) ---------- */
+
+.beneficios-hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 16px 32px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr; /* AUMENTA a largura do texto */
+  gap: 60px; /* aproxima texto e vídeo */
+  align-items: center;
+}
+
+
+.beneficios-hero-text {
+  text-align: left;          /* texto alinhado como no site original */
+}
+
+.beneficios-hero-text .section-title {
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.beneficios-hero-text .section-subtitle {
+  font-size: 16px;
+  max-width: 520px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.beneficios-hero-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.beneficios-hero-media video {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* RESPONSIVO – EMPILHA NO MOBILE */
+@media (max-width: 900px) {
+  .beneficios-hero {
+    grid-template-columns: 1fr;   /* vira uma coluna só */
+    text-align: center;
+    gap: 24px;
+  }
+
+  .beneficios-hero-text {
+    text-align: center;
+  }
+
+  .beneficios-hero-media {
+    margin: 0 auto;
+    width: 240px;
+  }
+
+  .beneficios-hero-text .section-title {
+    font-size: 28px;
+  }
+}
+
+
+    /* ========= SEÇÃO RESULTADOS ========= */
+
+    .stats-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 60px 16px 80px;
+      background: transparent !important;
+    }
+
+    .stats-header {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      text-align: left;
+    }
+
+    .stats-header h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .stats-header p {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      padding: 22px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .stat-prefix {
+      font-size: 50px !important;
+      font-weight: 700;
+      color: #f97316 !important;
+      margin-right: 4px;
+    }
+
+    .stat-prefix.minus {
+      color: #f97316 !important;
+    }
+
+    .stat-number {
+      font-size: 57px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #111827;
+    }
+
+    .stat-card p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .stats-footnote {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 960px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-section {
+        padding: 40px 16px 52px;
+        border-radius: 24px;
+      }
+
+      .stats-header {
+        text-align: left;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-number {
+        font-size: 40px;
+      }
+    }
+/* ===== GRÁFICO DA VIDA (RADAR SIMPLES COM HOVER) ===== */
+
+.life-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 16px 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.life-copy h2 {
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.life-copy p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 460px;
+}
+
+.life-chart-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.life-chart-card {
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-subtle);
+}
+
+/* SVG em formato de “flor” / pizza de 6 partes */
+.life-wheel {
+  width: 260px;
+  height: 260px;
+  display: block;
+}
+
+/* Segmentos */
+.life-segment {
+  fill: #e5f0ff;            /* cor base (clarinha)  */
+  stroke: #cbd5f5;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 0.2s ease, transform 0.2s ease;
+}
+
+/* Segmento ativo / hover */
+.life-segment:hover,
+.life-segment.active {
+  fill: #f97316;            /* laranja em destaque  */
+  transform: scale(1.02);
+}
+
+/* Círculo central */
+.life-center {
+  fill: #ffffff;
+  stroke: #e5e7eb;
+  stroke-width: 2;
+}
+
+/* Label / valor abaixo do gráfico */
+.life-info {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.life-info-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.life-info-value {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .life-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .life-copy p {
+    margin: 0 auto 12px;
+  }
+}
+
+    /* ---------- SCROLL REVEAL ---------- */
+
+    .reveal-up,
+    .reveal-left,
+    .reveal-right {
+      opacity: 0;
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal-up {
+      transform: translateY(40px) scale(0.98);
+    }
+
+    .reveal-left {
+      transform: translateX(-40px);
+    }
+
+    .reveal-right {
+      transform: translateX(40px);
+    }
+
+    .reveal-up.visible,
+    .reveal-left.visible,
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+
+    /* Diminuir distância entre parceiros e o título "Planejamento leve" */
+    .logos-section {
+      margin-bottom: 20px !important;
+    }
+    .clientes-parceiros {
+      margin-bottom: 20px !important;
+    }
+
+    /* ---------- FOOTER ---------- */
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 16px 20px;
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    /* ---------- ANIMAÇÕES AUXILIARES ---------- */
+
+    @keyframes scrollLoop {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="site-header">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <div class="nav-logo-mark">U</div>
+          <div class="nav-logo-text">U.GO App</div>
+        </div>
+        <nav class="nav-links">
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#hugo">HUGO IA</a>
+          <a href="#beneficios">Benefícios</a>
+        </nav>
+        <a href="#download" class="nav-cta">
+          <span>⬇</span> Baixar app
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <div class="hero-wrapper">
+        <section class="hero reveal-up" id="download">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Planejamento com IA, gamificação e visão de futuro
+          </div>
+
+          <div class="app-icon">
+            <img src="imagens/logo.png" class="app-icon-img" alt="Logo U.GO">
+          </div>
+
+          <div class="app-name">U.GO App</div>
+
+        <h1 class="hero-title" id="hero_title"></h1>
+
+          <p class="hero-subtitle">
+            O U.GO te ajuda a tirar seus sonhos do papel com IA, gamificação e visão de futuro.
+            Organize objetivos, hábitos e tarefas em um só lugar, do seu jeito, sem peso e com clareza real.
+          </p>
+
+          <a href="https://www.ugoapp.com.br/download" class="store-button">
+            <div class="store-logo"></div>
+            <div class="store-text">
+              <small>Disponível na</small>
+              <span>App Store</span>
+            </div>
+          </a>
+
+          <div class="hero-note">
+            Disponível para iOS, iPadOS e watchOS. Em breve, novas plataformas.
+          </div>
+        </section>
+      </div>
+
+      <!-- CELULARES -->
+      <section class="phones-section" id="funcionalidades">
+        <div class="phones-parallax">
+          <img src="imagens/celular1.png" alt="Tela 1 do U.GO" class="phone-mock" />
+          <img src="imagens/celular2.png" alt="Tela 2 do U.GO" class="phone-mock" />
+          <img src="imagens/celular3.png" alt="Tela 3 do U.GO" class="phone-mock" />
+          <img src="imagens/celular4.png" alt="Tela 4 do U.GO" class="phone-mock" />
+          <img src="imagens/celular5.png" alt="Tela 5 do U.GO" class="phone-mock" />
+        </div>
+      </section>
+
+      <!-- HUGO / SMART GUIDANCE -->
+      <section class="spotlight-section" id="hugo">
+        <div class="spotlight-inner">
+          <div class="spotlight-text reveal-left">
+            <h2>HUGO, seu guia para sair do sonho e ir para a prática.</h2>
+            <p class="lead">
+              O HUGO é a IA do U.GO que te ajuda a transformar visão em ação:
+              metas claras, próximos passos definidos e progresso mensurável — sem perder de vista o seu Sonho Grande.
+            </p>
+
+            <ul class="spotlight-list">
+              <li class="spotlight-item">
+                <div class="spotlight-bullet">🎯</div>
+                <div>
+                  <strong>Do Sonho Grande aos Big 5</strong>
+                  Comece definindo o que você realmente quer. Em seguida, o HUGO te ajuda a quebrar isso
+                  em 5 grandes objetivos para os próximos meses.
+                </div>
+              </li>
+              <li class="spotlight-item">
+                <div class="spotlight-bullet">🗓</div>
+                <div>
+                  <strong>Metas, rotinas e tarefas</strong>
+                  Transforme objetivos em pequenas ações do dia a dia.
+                  Veja o que fazer hoje, sem se perder em listas infinitas.
+                </div>
+              </li>
+              <li class="spotlight-item">
+                <div class="spotlight-bullet">📊</div>
+                <div>
+                  <strong>Clareza em dados, não em achismo</strong>
+                  Acompanhe como está sua energia, foco e consistência ao longo do tempo.
+                  Mais consciência para ajustar o caminho sempre que for preciso.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="spotlight-phone-wrap reveal-right">
+            <div class="spotlight-phone">
+              <div class="spotlight-phone-inner">
+                <div class="spotlight-notch"></div>
+                <div class="spotlight-topbar">Seu caminho com o U.GO</div>
+
+                <div class="spotlight-scroll-area">
+                  <div class="scroll-content">
+                    <div class="scroll-card">
+                      <strong>1 · Sonho Grande</strong>
+                      Defina o que você quer realizar nos próximos anos. O U.GO usa isso como norte
+                      para organizar suas metas e ações.
+                    </div>
+                    <div class="scroll-card">
+                      <strong>2 · Mural dos Sonhos</strong>
+                      Monte um painel visual com imagens que representam sua visão de futuro.
+                      Ver inspira mais do que só ler listas.
+                    </div>
+                    <div class="scroll-card">
+                      <strong>3 · Big 5</strong>
+                      Escolha cinco grandes objetivos para os próximos 12 meses.
+                      Cada um vira um projeto com passos claros.
+                    </div>
+                    <div class="scroll-card">
+                      <strong>4 · Hábitos e Rotina</strong>
+                      Crie hábitos alinhados com seus objetivos.
+                      Acompanhe sua consistência e celebre as pequenas vitórias.
+                    </div>
+                    <div class="scroll-card">
+                      <strong>5 · Gráfico da Vida</strong>
+                      Revise como está cada área da sua vida e ajuste o plano conforme a realidade
+                      muda. Planejamento vivo, não engessado.
+                    </div>
+
+                    <!-- duplicados para o loop contínuo -->
+                    <div class="scroll-card">
+                      <strong>1 · Sonho Grande</strong>
+                      Defina o que você quer realizar nos próximos anos. O U.GO usa isso como norte
+                      para organizar suas metas e ações.
+                    </div>
+                    <div class="scroll-card">
+                      <strong>2 · Mural dos Sonhos</strong>
+                      Monte um painel visual com imagens que representam sua visão de futuro.
+                      Ver inspira mais do que só ler listas.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="spotlight-cta-strip">
+                  <button class="spotlight-cta-btn">Quero planejar com o U.GO</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HUGO ESPELHADO -->
+      <section class="spotlight-section spotlight-section-alt">
+        <div class="spotlight-inner">
+          <div class="spotlight-phone-wrap reveal-left">
+            <img src="imagens/celular.png" alt="Tela do U.GO" class="mockup-iphone" />
+          </div>
+
+          <div class="spotlight-text reveal-right">
+            <h2>Planejamento que acompanha a sua vida em movimento.</h2>
+            <p class="lead">
+              Nesta versão do HUGO, você sai do papel e entra na prática diária:
+              revisões rápidas, prioridades claras e ajustes constantes – sem drama e sem perfeccionismo.
+            </p>
+
+            <ul class="spotlight-list">
+              <li class="spotlight-item">
+                <div class="spotlight-bullet">✅</div>
+                <div>
+                  <strong>Revisões semanais guiadas</strong>
+                  O HUGO te ajuda a olhar para a semana, corrigir rota e simplificar o que está pesado,
+                  para você não se perder no meio do caminho.
+                </div>
+              </li>
+              <li class="spotlight-item">
+                <div class="spotlight-bullet">📌</div>
+                <div>
+                  <strong>Prioridades do dia em 3 passos</strong>
+                  Você foca só no que é essencial, sem listas infinitas que só aumentam a ansiedade
+                  e te fazem sentir que nunca é suficiente.
+                </div>
+              </li>
+              <li class="spotlight-item">
+                <div class="spotlight-bullet">📊</div>
+                <div>
+                  <strong>Clareza em dados, não em achismo</strong>
+                  Acompanhe energia, constância e avanços de forma visual e simples,
+                  entendendo onde vale colocar mais ou menos energia.
+                </div>
+              </li>
+            </ul>
+
+            <a href="#download" class="spotlight-cta-btn" style="margin-top:16px;">
+              Quero planejar com o HUGO também
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO RESULTADOS U.GO -->
+      <section class="stats-section">
+        <div class="stats-header">
+          <h2>Transforme o potencial da sua equipe em resultados reais.</h2>
+          <p>
+            Quando as pessoas planejam com clareza, os resultados aparecem em produtividade,
+            bem-estar e foco no que realmente importa.
+          </p>
+        </div>
+<section class="life-section">
+  <div class="life-copy">
+    <h2>Veja com clareza onde sua vida precisa de atenção.</h2>
+    <p>
+      Indique de 0 a 10 como cada área da sua vida está neste momento e visualize
+      onde precisa focar para melhorar de verdade — não só no impulso.
+    </p>
+  </div>
+
+  <div class="life-chart-wrapper">
+    <div class="life-chart-card">
+      <!-- GRÁFICO SVG -->
+      <svg viewBox="0 0 240 240" class="life-wheel">
+        <!-- 6 fatias (já calculadas) -->
+        <path class="life-segment active"
+              data-label="Lazer"
+              data-value="Nota 7/10"
+              d="M 120,120 L 120,20 A 100,100 0 0,1 206.6,70 Z"></path>
+
+        <path class="life-segment"
+              data-label="Trabalho"
+              data-value="Nota 6/10"
+              d="M 120,120 L 206.6,70 A 100,100 0 0,1 206.6,170 Z"></path>
+
+        <path class="life-segment"
+              data-label="Saúde"
+              data-value="Nota 5/10"
+              d="M 120,120 L 206.6,170 A 100,100 0 0,1 120,220 Z"></path>
+
+        <path class="life-segment"
+              data-label="Família"
+              data-value="Nota 8/10"
+              d="M 120,120 L 120,220 A 100,100 0 0,1 33.4,170 Z"></path>
+
+        <path class="life-segment"
+              data-label="Finanças"
+              data-value="Nota 4/10"
+              d="M 120,120 L 33.4,170 A 100,100 0 0,1 33.4,70 Z"></path>
+
+        <path class="life-segment"
+              data-label="Espiritualidade"
+              data-value="Nota 9/10"
+              d="M 120,120 L 33.4,70 A 100,100 0 0,1 120,20 Z"></path>
+
+        <!-- círculo no meio -->
+        <circle cx="120" cy="120" r="40" class="life-center"></circle>
+      </svg>
+
+      <div class="life-info">
+        <div class="life-info-title" id="lifeLabel">Lazer</div>
+        <div class="life-info-value" id="lifeValue">Nota 7/10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <h3>Aumento de produtividade </h3>
+            <div class="stat-value">
+              <span class="stat-prefix">+</span>
+              <span class="stat-number" data-target="41" data-suffix="%">0</span>
+            </div>
+            <p>
+              aumento na porcentagem de pessoas classificadas como alto desempenho.*
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Gestores mais eficazes</h3>
+            <div class="stat-value">
+              <span class="stat-prefix">+</span>
+              <span class="stat-number" data-target="86" data-suffix="%">0</span>
+            </div>
+            <p>
+              aumento na porcentagem de líderes com clareza de metas e prioridades.*
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Desenvolvimento de liderança</h3>
+            <div class="stat-value">
+              <span class="stat-prefix">+</span>
+              <span class="stat-number" data-target="14" data-suffix="%">0</span>
+            </div>
+            <p>
+              aumento médio na performance de equipes acompanhadas com U.GO.*
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Menos esgotamento e rotatividade</h3>
+            <div class="stat-value">
+              <span class="stat-prefix minus">-</span>
+              <span class="stat-number" data-target="50" data-suffix="%">0</span>
+            </div>
+            <p>
+              redução na taxa de rotatividade voluntária em times que adotam o método.*
+            </p>
+          </article>
+        </div>
+
+        <p class="stats-footnote">
+          * Números ilustrativos, você pode adaptar com resultados reais dos seus clientes.
+        </p>
+      </section>
+
+      <!-- POMODORO -->
+      <section class="pomodoro-section reveal-up">
+        <video class="pomodoro-background-video" autoplay loop muted playsinline>
+          <source src="videos/pomodoro-bg.mp4" type="video/mp4">
+        </video>
+
+        <div class="pomodoro-inner">
+          <div class="pomodoro-copy">
+            <div class="pomodoro-copy-eyebrow">Foco e tempo intencionais</div>
+            <h2>Adote a Técnica Pomodoro para manter o foco sem se esgotar.</h2>
+            <p>
+              Adote a popular <strong>“Técnica do Pomodoro”</strong>: divida suas tarefas
+              em blocos de <strong>25 minutos de foco</strong> seguidos por pausas curtas.
+              No U.GO, cada ciclo te ajuda a avançar nas ações ligadas ao seu Sonho Grande,
+              sem aquela sensação de estar sempre atrasada.
+            </p>
+          </div>
+
+          <div class="pomodoro-middle">
+            <video
+              class="pomodoro-middle-video"
+              src="videos/pomodoro.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+          </div>
+
+          <div class="pomodoro-timer">
+            <div class="pomodoro-circle">
+              <svg class="pomodoro-svg">
+                <circle class="pomodoro-bg" cx="95" cy="95" r="80"></circle>
+                <circle class="pomodoro-progress" cx="95" cy="95" r="80"></circle>
+              </svg>
+              <div class="pomodoro-time" id="pomodoroTime">25:00</div>
+            </div>
+            <button class="pomodoro-btn" id="startPomodoro">Start</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTES E PARCEIROS -->
+      <section class="clients-section">
+        <h2 class="clients-title">Clientes e Parceiros</h2>
+        <p class="clients-sub">
+          Organizações que já confiaram no método por trás do U.GO.
+        </p>
+
+        <div class="logos-marquee">
+          <div class="logos-track">
+            <img src="imagens/senar.png" alt="SENAR" />
+            <img src="imagens/gerando-falcoes.png" alt="Gerando Falcões" />
+            <img src="imagens/niteo.png" alt="Niteo" />
+            <img src="imagens/band.png" alt="BAND" />
+            <img src="imagens/sebrae.png" alt="SEBRAE" />
+
+            <img src="imagens/senar.png" alt="SENAR" />
+            <img src="imagens/gerando-falcoes.png" alt="Gerando Falcões" />
+            <img src="imagens/niteo.png" alt="Niteo" />
+            <img src="imagens/band.png" alt="BAND" />
+            <img src="imagens/sebrae.png" alt="SEBRAE" />
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFÍCIOS HERO + CARDS -->
+      <section id="beneficios">
+        <div class="beneficios-hero">
+          <div class="beneficios-hero-text">
+            <div class="section-eyebrow">Por que as pessoas amam o U.GO</div>
+            <h2 class="section-title">Planejamento leve, visual e possível de manter.</h2>
+            <p class="section-subtitle">
+              O U.GO foi pensado para quem quer organizar a vida sem se perder em planilhas.
+              Você fala de sonhos, rotina e realidade — o app traduz isso em metas e ações concretas.
+            </p>
+          </div>
+
+          <div class="beneficios-hero-media">
+            <video autoplay muted loop playsinline>
+              <source src="videos/hugo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal-up">
+            <div class="feature-dot">1</div>
+            <h3 class="feature-title">Metodologia que já impactou milhares de pessoas</h3>
+            <p>
+              Baseado em anos de prática com o método de planejamento...
+            </p>
+          </article>
+
+          <article class="feature-card reveal-up">
+            <div class="feature-dot">2</div>
+            <h3 class="feature-title">Foco sem se esgotar</h3>
+            <p>
+              Use Pomodoro, hábitos e tarefas conectados...
+            </p>
+          </article>
+
+          <article class="feature-card reveal-up">
+            <div class="feature-dot">3</div>
+            <h3 class="feature-title">App que acompanha sua vida real</h3>
+            <p>
+              Humor, energia, prioridades e mudanças fazem parte do caminho...
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> U.GO App · Exemplo de landing page inspirada no site oficial.
+    </footer>
+  </div>
+<script>
+
+
+  fetch("data.json")
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById("hero_title").textContent = data.hero_title;
+      document.querySelector(".hero-subtitle").textContent = data.hero_subtitle;
+      document.querySelector(".hero-note").textContent = data.hero_note;
+
+      document.querySelector(".section-title").textContent = data.benef_title;
+      document.querySelector(".section-subtitle").textContent = data.benef_subtitle;
+
+      document.querySelector("[data-target='41']").dataset.target = data.stat_1;
+      document.querySelector("[data-target='86']").dataset.target = data.stat_2;
+      document.querySelector("[data-target='14']").dataset.target = data.stat_3;
+      document.querySelector("[data-target='50']").dataset.target = data.stat_4;
+    });
+</script>
+
+  <script>
+    (function () {
+      const display = document.getElementById("pomodoroTime");
+      const startBtn = document.getElementById("startPomodoro");
+      const circle = document.querySelector(".pomodoro-progress");
+
+      if (!display || !startBtn || !circle) return;
+
+      const totalSeconds = 25 * 60;
+      let remaining = totalSeconds;
+      let interval = null;
+      let running = false;
+
+      const radius = 80;
+      const circumference = 2 * Math.PI * radius;
+      circle.style.strokeDasharray = circumference;
+
+      function updateUI() {
+        const min = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const sec = String(remaining % 60).padStart(2, "0");
+        display.textContent = `${min}:${sec}`;
+
+        const progress = remaining / totalSeconds;
+        const offset = circumference * (1 - progress);
+        circle.style.strokeDashoffset = offset;
+      }
+
+      function startTimer() {
+        if (running) return;
+        running = true;
+
+        interval = setInterval(() => {
+          remaining--;
+          updateUI();
+
+          if (remaining <= 0) {
+            clearInterval(interval);
+            display.textContent = "00:00";
+            running = false;
+          }
+        }, 1000);
+      }
+
+      startBtn.addEventListener("click", startTimer);
+      updateUI();
+    })();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const reveals = document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          } else {
+            entry.target.classList.remove("visible");
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+
+    // CONTADORES DOS CARDS
+    (function () {
+      const counters = document.querySelectorAll(".stat-number");
+
+      function animateCounter(el) {
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1500;
+        const startTime = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const value = Math.floor(progress * target);
+          el.textContent = value + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      }
+
+      function resetCounter(el) {
+        el.textContent = "0" + (el.dataset.suffix || "");
+      }
+
+      const observerStats = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              counters.forEach(el => {
+                resetCounter(el);
+                animateCounter(el);
+              });
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+
+      counters.forEach(el => observerStats.observe(el));
+
+      const statsSection = document.querySelector(".stats-section");
+      if (statsSection) {
+        statsSection.addEventListener("mouseenter", () => {
+          counters.forEach(el => {
+            resetCounter(el);
+            animateCounter(el);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
